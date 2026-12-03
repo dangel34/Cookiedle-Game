@@ -1923,5 +1923,170 @@
     "position": "Middle",
     "skill_name": "Temporal Stabilization",
     "skill_cooldown": 15
+  },
+  {
+    "id": 176,
+    "cookie_name": "Croissant Cookie",
+    "primary_color": "Brown",
+    "secondary_color": "Green",
+    "rarity": "Epic",
+    "type": "Support",
+    "position": "Rear",
+    "skill_name": "Time Portal Removal",
+    "skill_cooldown": 15
+  },
+  {
+    "id": 177,
+    "cookie_name": "Povidone-Iodine Cookie",
+    "primary_color": "Red",
+    "secondary_color": "Gray",
+    "rarity": "Super Epic",
+    "type": "Bomber",
+    "position": "Middle",
+    "skill_name": "Ethically Ambiguous Experiments",
+    "skill_cooldown": 7
+  },
+  {
+    "id": 178,
+    "cookie_name": "Litmus Cookie",
+    "primary_color": "Purple",
+    "secondary_color": "Pink",
+    "rarity": "Epic",
+    "type": "Healing",
+    "position": "Rear",
+    "skill_name": "Data Analysis",
+    "skill_cooldown": 14
+  },
+  {
+    "id": 179,
+    "cookie_name": "Ananas Dragon Cookie",
+    "primary_color": "Yellow",
+    "secondary_color": "Green",
+    "rarity": "Dragon",
+    "type": "Magic",
+    "position": "Middle",
+    "skill_name": "Golden Awakening",
+    "skill_cooldown": 14
+  },
+  {
+    "id": 180,
+    "cookie_name": "Asphodel Cookie",
+    "primary_color": "White",
+    "secondary_color": "Blue",
+    "rarity": "Epic",
+    "type": "Bomber",
+    "position": "Middle",
+    "skill_name": "Cat Ghost",
+    "skill_cooldown": 14
+  },
+  {
+    "id": 181,
+    "cookie_name": "Nether Queen Cookie",
+    "primary_color": "Brown",
+    "secondary_color": "Orange",
+    "rarity": "Legendary",
+    "type": "Healing",
+    "position": "Rear",
+    "skill_name": "River of Tartrus",
+    "skill_cooldown": 14
+  },
+  {
+    "id": 182,
+    "cookie_name": "Sugar Swan Cookie",
+    "primary_color": "Pink",
+    "secondary_color": "Blue",
+    "rarity": "Legendary",
+    "type": "Healing",
+    "position": "Rear",
+    "skill_name": "Wings of Sugar",
+    "skill_cooldown": 13
+  },
+  {
+    "id": 183,
+    "cookie_name": "Pulpo Cookie",
+    "primary_color": "Black",
+    "secondary_color": "Red",
+    "rarity": "Epic",
+    "type": "Support",
+    "position": "Front",
+    "skill_name": "All, Wrapped Up",
+    "skill_cooldown": 15
+  },
+  {
+    "id": 184,
+    "cookie_name": "Time Shadow Cookie",
+    "primary_color": "Black",
+    "secondary_color": "Gray",
+    "rarity": "Super Epic",
+    "type": "Ambush",
+    "position": "Middle",
+    "skill_name": "Shadowplay",
+    "skill_cooldown": 13
+  },
+  {
+    "id": 185,
+    "cookie_name": "Mogra Cookie",
+    "primary_color": "Green",
+    "secondary_color": "White",
+    "rarity": "Epic",
+    "type": "Healing",
+    "position": "Rear",
+    "skill_name": "Storytelling",
+    "skill_cooldown": 13
+  },
+  {
+    "id": 186,
+    "cookie_name": "Rajapendra Cookie",
+    "primary_color": "Brown",
+    "secondary_color": "White",
+    "rarity": "Beast",
+    "type": "Charge",
+    "position": "Front",
+    "skill_name": "Fire Centipede",
+    "skill_cooldown": 9
+  },
+  {
+    "id": 187,
+    "cookie_name": "Lychee Dragon Cookie",
+    "primary_color": "Purple",
+    "secondary_color": "Red",
+    "rarity": "Dragon",
+    "type": "Ambush",
+    "position": "Middle",
+    "skill_name": "Violet Dragon's Dominion",
+    "skill_cooldown": 16
+  },
+  {
+    "id": 188,
+    "cookie_name": "Rambutan Cookie",
+    "primary_color": "Pink",
+    "secondary_color": "Green",
+    "rarity": "Epic",
+    "type": "Charge",
+    "position": "Front",
+    "skill_name": "Rambutan Trident",
+    "skill_cooldown": 13
+  },
+  {
+    "id": 189,
+    "cookie_name": "Traffic Candy Cookie",
+    "primary_color": "Black",
+    "secondary_color": "Green",
+    "rarity": "Beast",
+    "type": "Charge",
+    "position": "Front",
+    "skill_name": "Red Light Enforcement",
+    "skill_cooldown": 9
+  },
+  {
+    "id": 190,
+    "cookie_name": "Bouchéael Cookie",
+    "primary_color": "White",
+    "secondary_color": "Black",
+    "rarity": "Legendary",
+    "type": "Support",
+    "position": "Rear",
+    "skill_name": "Shadowless Sanctuary",
+    "skill_cooldown": 14
   }
 ]

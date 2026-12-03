@@ -6,6 +6,7 @@ import {
   verifyProgressToken,
   signMessage,
   TOKEN_TTL_MS,
+  timingSafeEqual,
 } from './crypto.js';
 
 const SECRET = 'test-secret-for-vitest-only';
@@ -62,5 +63,23 @@ describe('progress tokens', () => {
     const token = await makeProgressToken(inner, SECRET);
     const state = await verifyProgressToken(token, 'daily1', '2026-5-24', SECRET);
     expect(state.wrong >= 5).toBe(true);
+  });
+});
+
+describe('timingSafeEqual', () => {
+  it('matches equal strings', () => {
+    expect(timingSafeEqual('abc123', 'abc123')).toBe(true);
+  });
+
+  it('rejects different strings of the same length', () => {
+    expect(timingSafeEqual('abc123', 'abc124')).toBe(false);
+  });
+
+  it('rejects prefixes, empty strings and non-strings', () => {
+    expect(timingSafeEqual('abc', 'abc123')).toBe(false);
+    expect(timingSafeEqual('abc123', 'abc')).toBe(false);
+    expect(timingSafeEqual('', 'abc')).toBe(false);
+    expect(timingSafeEqual('abc', '')).toBe(false);
+    expect(timingSafeEqual(undefined, 'abc')).toBe(false);
   });
 });

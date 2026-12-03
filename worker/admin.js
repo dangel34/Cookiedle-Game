@@ -1,6 +1,7 @@
 import INITIAL_COOKIES from '../data/cookies.json';
 import { jsonResponse } from './cors.js';
 import { getCookies, saveCookies } from './cookies-kv.js';
+import { timingSafeEqual } from './crypto.js';
 
 const VALID_RARITIES = [
   'Common',
@@ -30,7 +31,7 @@ export function checkAuth(request, env) {
   if (!env.ADMIN_SECRET) return false;
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  return token === env.ADMIN_SECRET;
+  return timingSafeEqual(token, env.ADMIN_SECRET);
 }
 
 function validateCookie(c) {

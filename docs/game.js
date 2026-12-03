@@ -6,8 +6,12 @@ const IS_ARCHIVE = (() => {
   if (!_archiveParam || !/^\d{4}-\d{2}-\d{2}$/.test(_archiveParam)) return false;
   if (!location.pathname.includes('archive')) return false;
   const [y, m, d] = _archiveParam.split('-').map(Number);
+  const parsed = new Date(Date.UTC(y, m - 1, d));
+  // Round-trip check rejects impossible dates like 2026-02-31, matching the worker.
+  if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() !== m - 1 || parsed.getUTCDate() !== d)
+    return false;
   return (
-    Date.UTC(y, m - 1, d) <=
+    parsed.getTime() <=
     Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate())
   );
 })();
@@ -1337,7 +1341,7 @@ function shareDateLabel() {
           }) + ' (Archive)'
         );
       })()
-    : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 function generateShareCanvas() {
@@ -1567,6 +1571,12 @@ shareBtn.addEventListener('click', shareResults);
 // INIT
 // ─────────────────────────────────────────
 async function init() {
+  if (!IS_ARCHIVE && location.pathname.includes('archive')) {
+    // Future, malformed or impossible ?date= on the archive page: fall back to the default date.
+    // With no ?date= at all, archive.html's inline script is already redirecting.
+    if (_archiveParam) location.replace('/archive');
+    return;
+  }
   if (!IS_ARCHIVE) {
     startHeaderCountdown();
   } else {
@@ -1627,8 +1637,16 @@ async function init() {
         if (!g2.stateToken && data.g2) g2.stateToken = data.g2;
         if (!g3.stateToken && data.g3) g3.stateToken = data.g3;
         saveState();
+      } else {
+        showToast(
+          res.status === 429
+            ? 'Too many puzzles loaded - wait a bit, then refresh.'
+            : 'Could not start the game - please refresh.'
+        );
       }
-    } catch {}
+    } catch {
+      showToast('Could not start the game - please refresh.');
+    }
   }
 
   input.placeholder = 'Type a cookie name...';

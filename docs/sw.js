@@ -1,4 +1,4 @@
-const CACHE = 'cookiedle-v2';
+const CACHE = 'cookiedle-v3';
 
 const PRECACHE = [
   '/',
@@ -19,6 +19,10 @@ const PRECACHE = [
 // so any same-origin request under /api/ is the game API, never static content.
 function isApiRequest(url) {
   return url.pathname.startsWith('/api/');
+}
+
+function isShellRequest(request, url) {
+  return request.mode === 'navigate' || /\.(?:js|css|json|html)$/.test(url.pathname);
 }
 
 self.addEventListener('install', (e) => {
@@ -43,7 +47,26 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Cache-first for everything else (shell, CSS, JS, images)
+  if (e.request.method !== 'GET') return;
+
+  // Network-first for pages and code so deploys reach returning players right away;
+  // the cached copy is only an offline fallback.
+  if (isShellRequest(e.request, url)) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(e.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request).then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  // Cache-first for static media (cookie images, icons, fonts), which rarely change.
   e.respondWith(
     caches.match(e.request).then((cached) => {
       if (cached) return cached;

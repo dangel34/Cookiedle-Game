@@ -127,7 +127,7 @@ async function submitGuess() {
   }
 
   if (data.error) {
-    if (data.error.includes('expired')) {
+    if (/expired|progress token/i.test(data.error)) {
       showToast('Session expired - starting a fresh round...');
       await startNewRound();
       return;
@@ -343,8 +343,20 @@ const filterNoteEl = document.getElementById('filterNote');
   sel.addEventListener('change', () => {
     const active = filterRarityEl.value || filterTypeEl.value;
     filterNoteEl.textContent = active && !won ? '(applies next round)' : '';
+    if (!token && !won && COOKIES.length) retryRoundToken();
   });
 });
+
+// Retry after a failed fetch (e.g. filters matched nothing) without bumping the round counter.
+async function retryRoundToken() {
+  input.placeholder = 'Loading...';
+  const ok = await fetchNewToken();
+  input.placeholder = ok ? 'Type a cookie name...' : 'Adjust filters and try again...';
+  if (!ok) return;
+  input.disabled = false;
+  submitBtn.disabled = false;
+  input.focus();
+}
 
 async function fetchNewToken() {
   const params = new URLSearchParams();
@@ -353,12 +365,18 @@ async function fetchNewToken() {
   const qs = params.toString() ? `?${params}` : '';
   try {
     const res = await fetch(`${WORKER_URL}/unlimited/new${qs}`);
-    if (res.status === 400) {
-      const err = await res.json();
-      showToast(err.error || 'No cookies match those filters.');
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      showToast(
+        err.error || (res.status === 429 ? 'Too many requests - slow down.' : 'Server error.')
+      );
       return false;
     }
     const data = await res.json();
+    if (!data.token) {
+      showToast('Could not load a new cookie - please try again.');
+      return false;
+    }
     token = data.token;
     progressToken = data.progress_token || null;
     filterNoteEl.textContent = '';

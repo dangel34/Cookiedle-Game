@@ -19,6 +19,16 @@ export function base64UrlDecodeToBytes(str) {
   return Uint8Array.from(atob(padded), (c) => c.codePointAt(0));
 }
 
+// Constant-time string comparison so secrets and signatures do not leak via response timing.
+export function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const ab = encoder.encode(a);
+  const bb = encoder.encode(b);
+  let diff = ab.length ^ bb.length;
+  for (let i = 0; i < ab.length; i++) diff |= ab[i] ^ (bb[i % (bb.length || 1)] ?? 0);
+  return diff === 0;
+}
+
 async function getHmacKey(secret) {
   if (!hmacKeyCache.has(secret)) {
     const promise = crypto.subtle
@@ -55,7 +65,7 @@ export async function verifyAndDecodeToken(token, secret, cookieCount) {
   if (!payloadB64 || !sig) return null;
 
   const expectedSig = await signMessage(secret, payloadB64);
-  if (expectedSig !== sig) return null;
+  if (!timingSafeEqual(expectedSig, sig)) return null;
 
   let payload;
   try {
@@ -89,7 +99,7 @@ export async function verifyProgressToken(token, expectedGame, expectedDate, sec
   if (!payloadB64 || !sig) return null;
 
   const expectedSig = await signMessage(secret, payloadB64);
-  if (expectedSig !== sig) return null;
+  if (!timingSafeEqual(expectedSig, sig)) return null;
 
   let payload;
   try {
